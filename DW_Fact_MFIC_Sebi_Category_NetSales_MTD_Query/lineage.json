@@ -1,0 +1,153 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2025-12-23T10:00:00.000Z",
+  "run": {
+    "runId": "dw-fact-mfic-sebi-category-netsales-mtd-query-20251223-100000"
+  },
+  "job": {
+    "namespace": "SBIFMPBI_DW",
+    "name": "DW_Fact_MFIC_Sebi_Category_NetSales_MTD_Query",
+    "type": "BATCH"
+  },
+  "inputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "FactProcessedTrxns",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHEMESKID", "type": "integer"},
+            {"name": "TRXN_DateSKID", "type": "integer"},
+            {"name": "TRXNTypeSKID", "type": "integer"},
+            {"name": "GROSS_SALES", "type": "double"},
+            {"name": "REDUMPTION", "type": "double"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimScheme",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHEMESKID", "type": "integer"},
+            {"name": "Shortname", "type": "string"},
+            {"name": "SCHEMECUSIPNo", "type": "string"},
+            {"name": "Sebi_Category", "type": "string"},
+            {"name": "CLOSE_DT", "type": "date"},
+            {"name": "MainSchemeSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimDate",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "DateSKID", "type": "integer"},
+            {"name": "SimpleDate", "type": "date"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimTRXNType",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TRXNTypeSKID", "type": "integer"},
+            {"name": "TRXNDBCR", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimSchemeMain",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "MainSchemeCode", "type": "string"},
+            {"name": "MainSchemeName", "type": "string"},
+            {"name": "MainSchemeSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "FactDailyAUM_21",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHEMESKID", "type": "integer"},
+            {"name": "DateSKID", "type": "integer"},
+            {"name": "AUM2", "type": "double"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "UM_Investment_IndustryNetFlows_RawData_IndustryNetFlows",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "As on Date", "type": "date"},
+            {"name": "Scheme Name ", "type": "string"},
+            {"name": "Sr ", "type": "string"},
+            {"name": "Net Inflow (+ve)/Outflow (-ve)", "type": "string"},
+            {"name": "Net Assets Under Management", "type": "string"}
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "Fact_MFIC_Sebi_Category_NetSales",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "StartDate", "type": "date"},
+            {"name": "EndDate", "type": "date"},
+            {"name": "Logic_Type", "type": "string"},
+            {"name": "Sebi_Category", "type": "string"},
+            {"name": "IC_Mapping", "type": "string"},
+            {"name": "EndOfPrev_Year_AUM", "type": "double"},
+            {"name": "EndOfPrev_Month_AUM", "type": "double"},
+            {"name": "NetSales_Amount", "type": "double"},
+            {"name": "EndOfMonth_AUM", "type": "double"},
+            {"name": "Mark_to_Market", "type": "double"},
+            {"name": "MTM%", "type": "double"},
+            {"name": "Industry NetFlows", "type": "double"},
+            {"name": "Industry AUM", "type": "double"},
+            {"name": "EndOf PrevYear Industry AUM", "type": "double"}
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "spark/3.5.0"
+}

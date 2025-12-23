@@ -1,0 +1,137 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2025-12-23T10:00:00.000Z",
+  "run": {
+    "runId": "dw-dim-scheme-20251223-100000"
+  },
+  "job": {
+    "namespace": "SBIFMPBI_DW",
+    "name": "DW_DimScheme",
+    "type": "BATCH"
+  },
+  "inputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SPXSCHEME_SETUP",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHCODE", "type": "string"},
+            {"name": "SCHNAME", "type": "string"},
+            {"name": "SHORT_NAME", "type": "string"},
+            {"name": "SCHEME_CUSIP_NO", "type": "string"},
+            {"name": "ASSET_CLASS", "type": "string"},
+            {"name": "SCHEME_TYPE", "type": "string"},
+            {"name": "AMFI_CODE", "type": "string"},
+            {"name": "SUBFUNDC", "type": "string"},
+            {"name": "LINK_SCHEME_CODE", "type": "string"},
+            {"name": "OPEN_DT", "type": "date"},
+            {"name": "CLOSE_DT", "type": "date"},
+            {"name": "ALLOT_DT", "type": "date"},
+            {"name": "LOCKDATE", "type": "date"},
+            {"name": "COMMIT_SCN", "type": "integer"},
+            {"name": "PLAN_TYPE", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimSchemeMain",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "MainSchemeCode", "type": "string"},
+            {"name": "MainSchemeSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SchemeMaster",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCH_TYPE", "type": "string"},
+            {"name": "TYPE", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_sha_SCHEME_SETUP",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHCODE", "type": "string"},
+            {"name": "SEBI_SCHEME_CLASS", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimUnique_schemecus_Name",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "Scheme_Code", "type": "string"},
+            {"name": "short_name", "type": "string"},
+            {"name": "SEBI_categorization", "type": "string"}
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimScheme",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHEME_CODE", "type": "string"},
+            {"name": "SCHEME_NAME", "type": "string"},
+            {"name": "SCH_SHORTNAME", "type": "string"},
+            {"name": "SCHEMECUSIPNo", "type": "string"},
+            {"name": "ASSET_CLASS", "type": "string"},
+            {"name": "SCHEME_TYPE", "type": "string"},
+            {"name": "AMFI_CODE", "type": "string"},
+            {"name": "SUBFUNDC", "type": "string"},
+            {"name": "LINK_SCHEME_CODE", "type": "string"},
+            {"name": "OPEN_DT", "type": "date"},
+            {"name": "CLOSE_DT", "type": "date"},
+            {"name": "ALLOT_DT", "type": "date"},
+            {"name": "LOCKDATE", "type": "date"},
+            {"name": "COMMIT_SCN", "type": "integer"},
+            {"name": "PLAN_TYPE", "type": "string"},
+            {"name": "ASSET_CLASS1", "type": "string"},
+            {"name": "MainSchemeSKID", "type": "integer"},
+            {"name": "TYPE", "type": "string"},
+            {"name": "TYPE_SMS", "type": "string"},
+            {"name": "TYPE_NEW", "type": "string"},
+            {"name": "TYPE_SMS_Finance", "type": "string"},
+            {"name": "SEBI_SCHEME_CLASS", "type": "string"},
+            {"name": "ShortName", "type": "string"},
+            {"name": "Sebi_Category", "type": "string"}
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "spark/3.5.0"
+}

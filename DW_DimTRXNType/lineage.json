@@ -1,0 +1,52 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2025-12-23T10:00:00.000Z",
+  "run": {
+    "runId": "dw-dim-trxn-type-20251223-100000"
+  },
+  "job": {
+    "namespace": "SBIFMPBI_DW",
+    "name": "DW_DimTRXNType",
+    "type": "BATCH"
+  },
+  "inputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SPXTRANSACTION_TYPES",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TRXNTYPCOD", "type": "string"},
+            {"name": "TRXNTYPDES", "type": "string"},
+            {"name": "TRXNDBCR", "type": "string"},
+            {"name": "FACE_VALUE_FLAG", "type": "string"},
+            {"name": "COMMIT_SCN", "type": "integer"}
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimTRXNType",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TRXNTypeCode", "type": "string"},
+            {"name": "TRXNTypeDesc", "type": "string"},
+            {"name": "TRXNDBCR", "type": "string"},
+            {"name": "FACE_VALUE_FLAG", "type": "string"},
+            {"name": "COMMIT_SCN", "type": "integer"},
+            {"name": "DataFlag", "type": "string"}
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "spark/3.5.0"
+}

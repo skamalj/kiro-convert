@@ -1,0 +1,297 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2025-12-23T10:00:00.000Z",
+  "run": {
+    "runId": "dw-fact-processed-trxns-20251223-100000"
+  },
+  "job": {
+    "namespace": "SBIFMPBI_DW",
+    "name": "DW_FactProcessedTrxns",
+    "type": "BATCH"
+  },
+  "inputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SPXPROCESSED_TRXNS",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "PURCH_ID", "type": "string"},
+            {"name": "APPL_NO", "type": "string"},
+            {"name": "FOLIO_NO", "type": "string"},
+            {"name": "TRXN_DATE", "type": "date"},
+            {"name": "PROCESS_DATE", "type": "date"},
+            {"name": "TRXN_TYPE_CODE", "type": "string"},
+            {"name": "SOURCE", "type": "string"},
+            {"name": "SCH_CODE", "type": "string"},
+            {"name": "OLD_SCHEME_CODE", "type": "string"},
+            {"name": "broker_code", "type": "string"},
+            {"name": "Channel", "type": "string"},
+            {"name": "InstiChannel", "type": "string"},
+            {"name": "PLOT_AMOUNT", "type": "decimal"},
+            {"name": "TRXN_NO", "type": "string"},
+            {"name": "remarks", "type": "string"},
+            {"name": "TER_LOCATION", "type": "string"},
+            {"name": "RIA_Channel", "type": "string"},
+            {"name": "ARN_EMP_CODE", "type": "string"},
+            {"name": "EISC_TRXN_NO", "type": "string"},
+            {"name": "DigiNonDigi", "type": "string"},
+            {"name": "broker_Code_OLD", "type": "string"},
+            {"name": "branchcodecomputed", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimChannelMrktg",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "ChannelCode", "type": "string"},
+            {"name": "ChannelSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimBroker",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "broker_code", "type": "string"},
+            {"name": "BROKER_SKID", "type": "integer"},
+            {"name": "AMFI_REGN_NO", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_RMSalesPartition",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "PurchId", "type": "string"},
+            {"name": "EmployeeCode", "type": "integer"},
+            {"name": "PercentageShare", "type": "decimal"},
+            {"name": "branchname", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimLocationBranchMaster",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "Location", "type": "string"},
+            {"name": "LocationSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_BranchView",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "BRCHCODE", "type": "string"},
+            {"name": "city", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimDate",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SimpleDate", "type": "date"},
+            {"name": "DateSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimTRXNType",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TRXNTypeCode", "type": "string"},
+            {"name": "TRXNTypeSKID", "type": "integer"},
+            {"name": "TRXNDBCR", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimSourceMrktg",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SourceCode", "type": "string"},
+            {"name": "SourceSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimScheme",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "SCHEME_CODE", "type": "string"},
+            {"name": "SCHEMESKID", "type": "integer"},
+            {"name": "type", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SPXCUSTOMER_MASTER",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "folio_no", "type": "string"},
+            {"name": "INV_TYPE", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "stg_SPXTAX_STATUS",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "INVTYPCODE", "type": "string"},
+            {"name": "DIV_STATUS_FLAG", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimTaxStatus",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TaxStsCode", "type": "string"},
+            {"name": "TaxStsSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimTopBottom",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "TopBottomCode1", "type": "string"},
+            {"name": "TopBottomSKID", "type": "integer"}
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "DimChannelMrktgRIA",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "ChannelName", "type": "string"},
+            {"name": "ChannelSKID", "type": "integer"}
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "SBIFMPBI_DW",
+      "name": "FactProcessedTrxns",
+      "facets": {
+        "schema": {
+          "_producer": "spark",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            {"name": "PURCH_ID", "type": "string"},
+            {"name": "APPL_NO", "type": "string"},
+            {"name": "FOLIO_NO", "type": "string"},
+            {"name": "EmployeeCode", "type": "integer"},
+            {"name": "TRXNTypeSKID", "type": "integer"},
+            {"name": "SourceSKID", "type": "integer"},
+            {"name": "SCHEMESKID", "type": "integer"},
+            {"name": "OLD_SCHEMESKID", "type": "integer"},
+            {"name": "BROKER_SKID", "type": "integer"},
+            {"name": "ChannelSKID", "type": "integer"},
+            {"name": "PROCESS_DateSKID", "type": "integer"},
+            {"name": "TRXN_DateSKID", "type": "integer"},
+            {"name": "PercentShare", "type": "decimal"},
+            {"name": "PLOT_AMOUNT", "type": "decimal"},
+            {"name": "GROSS_SALES", "type": "decimal"},
+            {"name": "REDUMPTION", "type": "decimal"},
+            {"name": "BranchSKID", "type": "integer"},
+            {"name": "TRXN_NO", "type": "string"},
+            {"name": "DChannelSKID", "type": "integer"},
+            {"name": "DGTL_PLOT_AMOUNT_I", "type": "decimal"},
+            {"name": "DGTL_PLOT_AMOUNT_II", "type": "decimal"},
+            {"name": "DataSourceSKID", "type": "integer"},
+            {"name": "SegmentSKID", "type": "integer"},
+            {"name": "TopBottomSKID", "type": "integer"},
+            {"name": "SOURCE", "type": "string"},
+            {"name": "ARN_EMP_CODE", "type": "string"},
+            {"name": "ATRXN_NO", "type": "string"},
+            {"name": "TaxStsSKID", "type": "integer"},
+            {"name": "SIPSTPFromDate", "type": "date"},
+            {"name": "DigiNonDigi", "type": "string"},
+            {"name": "SBIWealth", "type": "string"},
+            {"name": "RIAChannelSKID", "type": "integer"},
+            {"name": "InstiChannelskid", "type": "integer"}
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "spark/3.5.0"
+}
