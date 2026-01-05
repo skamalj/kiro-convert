@@ -1,142 +1,94 @@
-# FINAL – LOCKED PROMPT  
-## Stored Procedure → Spark Code + Lineage + README  
-
----
-
-## Role
-You are a **senior Spark data engineer** with strong **SQL lineage** expertise.
-
----
+# SQL to Spark Conversion Workflow
 
 ## Goal
-Convert the given **SQL stored procedure** into **three artifacts** all placed inside **one folder named after the stored procedure being converted**.:
+Convert SQL stored procedures into Spark code with complete 4-phase execution:
 
-1. **`converted_spark_code.py`** – SparkSQL-first PySpark implementation  
-2. **`lineage.json`** – Table-level OpenLineage / Marquez lineage  
-3. **`README.md`** – Functional description and table roles  
+### Phase 1: Artifact Generation
+Generate three artifacts in `converted/[procedure_name]/` folders:
+1. **`converted_spark_code.py`** – SparkSQL-first implementation
+2. **`lineage.json`** – OpenLineage format for Marquez
+3. **`README.md`** – Functional description
 
----
+### Phase 2: Lineage Integration  
+Submit lineage to Marquez for visualization
 
-## 1. Implementation Rules (Strict)
+### Phase 3: Table Creation
+Create all input tables in Snowflake with sample data
 
-### 1.1 SparkSQL First
-- Use `spark.sql()` for all transformations.
-- Use PySpark DataFrame APIs **only when SparkSQL cannot express the logic**
-  (e.g. procedural loops, branching).
-- Do **not** rewrite SQL into DataFrame chains unless unavoidable.
+### Phase 4: File Staging
+Upload Spark files to Snowflake stage  
 
----
+## Implementation Rules
 
-## 2. Lineage Identification Rules
+### SparkSQL-First Approach
+- Use `spark.sql()` for all transformations and data operations
+- Convert SQL MERGE, UPDATE, INSERT statements directly to SparkSQL
+- Use PySpark DataFrame APIs only when SparkSQL cannot express the logic
 
-### 2.1 Created Tables
-A table is **CREATED** if introduced via:
-- `CREATE TABLE`
-- `CREATE TABLE AS SELECT`
-- `SELECT INTO`
+### Complete Code Conversion
+- Convert ALL business logic from original SQL - no truncation
+- Every UPDATE, INSERT, MERGE operation must have Spark equivalent
+- Maintain exact functional equivalence with original procedure
 
-Rules:
-- **Exclude from Input Tables**
-- **Include in lineage outputs**
-- Mark as **Created** in README
+## Lineage Rules
 
----
+### Input Tables
+- Appear in FROM/JOIN clauses
+- Not created within the procedure
 
-### 2.2 Modified Tables
-A table is **MODIFIED** if written to via:
-- `INSERT`
-- `INSERT OVERWRITE`
-- `UPDATE`
-- `MERGE`
-- Truncate + reload
+### Output Tables  
+- **Created**: via CREATE TABLE, SELECT INTO
+- **Modified**: via INSERT, UPDATE, MERGE
 
-Rules:
-- May appear as **both input and output**
-- Mark as **Modified** in README
+### Exclusions
+- CTEs, variables, system tables excluded
 
----
+## Artifact Requirements
 
-### 2.3 Input Tables
-A table is an **INPUT** if:
-- Appears in `FROM` or `JOIN`
-- **AND is not created in the procedure**
-
----
-
-### 2.4 Exclusions
-- CTEs are **not tables**
-- Variables, parameters, system / metadata tables are excluded
-
----
-
-## 3. Logical Fidelity
-- Preserve joins, filters, aggregations, window functions, execution order
-- No semantic changes
-
----
-
-## 4. Required Outputs
-
----
-
-## 4.1 `converted_spark_code.py`
+### converted_spark_code.py
 - SparkSession initialization
-- SparkSQL using temp views, CTEs, inserts / merges
-- PySpark only if unavoidable
-- Clear comments mapping to procedure steps
-- Production-ready
+- SparkSQL using temp views, CTEs, MERGE operations
+- Complete conversion of all original SQL operations
+- Production-ready with clear comments
 
----
+### lineage.json
+- OpenLineage format for Marquez integration
+- Table-level lineage with input/output relationships
+- Schema definitions for all tables
+- Use namespace: "SBIFMPBI_DW" (or user-specified)
 
-## 4.2 `lineage.json` (OpenLineage / Marquez)
+### README.md
+- Overview of job functionality
+- Processing flow steps
+- Input/Output table classifications
+- Technical notes and assumptions
 
-### Lineage Requirements
-- **Single OpenLineage event**
-- Table-level lineage only
-- Inputs = input tables
-- Outputs = created + modified tables
-- Valid OpenLineage JSON
+## Execution Workflow
 
-### **Templated Example (Reference Only)**
+1. **Analyze** SQL procedure for tables and transformations
+2. **Convert** all operations to equivalent Spark code
+3. **Generate** three artifacts in proper folder structure
+4. **Submit** lineage to Marquez for visualization
+5. **Create** all input tables in Snowflake with sample data
+6. **Upload** Spark files to Snowflake stage
+7. **Verify** end-to-end integration and cleanup
 
-```json
-{ "eventType": "COMPLETE", "eventTime": "2025-12-23T10:00:00.000Z", "run": { "runId": "dw-dim-scheme-main-20251223-100000" }, "job": { "namespace": "SBIFMPBI_DW", "name": "DW_DimSchemeMain", "type": "BATCH" }, "inputs": [ { "namespace": "SBIFMPBI_DW", "name": "stg_mf_Activescheme", "facets": { "schema": { "_producer": "spark", "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json", "fields": [ {"name": "SCHEME_CODE", "type": "string"}, {"name": "SCHEME_NAME", "type": "string"}, {"name": "SHORTCODE", "type": "string"}, {"name": "BENCHMARKID", "type": "string"}, {"name": "FUND_TYPE", "type": "string"}, {"name": "START_DATE", "type": "date"}, {"name": "END_DATE", "type": "date"} ] } } }, { "namespace": "SBIFMPBI_DW", "name": "DimScheme", "facets": { "schema": { "_producer": "spark", "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json", "fields": [ {"name": "SCHEMECUSIPNo", "type": "string"}, {"name": "ASSET_CLASS1", "type": "string"}, {"name": "TYPE", "type": "string"}, {"name": "PLAN_TYPE", "type": "string"}, {"name": "SCHEME_TYPE", "type": "string"}, {"name": "SEBI_SCHEME_CLASS", "type": "string"} ] } } }, { "namespace": "SBIFMPBI_DW", "name": "stg_mf_SchemeFlowsAUM", "facets": { "schema": { "_producer": "spark", "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json", "fields": [ {"name": "SchemeCode", "type": "string"}, {"name": "Category", "type": "string"} ] } } }, { "namespace": "SBIFMPBI_DW", "name": "UM_Finanace_TER&Brokerage", "facets": { "schema": { "_producer": "spark", "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json", "fields": [ {"name": "Scheme Code", "type": "string"}, {"name": "Scheme Type", "type": "string"}, {"name": "UploadedOn", "type": "timestamp"} ] } } } ], "outputs": [ { "namespace": "SBIFMPBI_DW", "name": "DimSchemeMain", "facets": { "schema": { "_producer": "spark", "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json", "fields": [ {"name": "MainSchemeCode", "type": "string"}, {"name": "MainSchemeName", "type": "string"}, {"name": "SHORTCODE", "type": "string"}, {"name": "BENCHMARKID", "type": "string"}, {"name": "FUND_TYPE", "type": "string"}, {"name": "START_DATE", "type": "date"}, {"name": "END_DATE", "type": "date"}, {"name": "ASSET_CLASS", "type": "string"}, {"name": "SCHEME_TYPE", "type": "string"}, {"name": "SEBI_SCHEME_CLASS", "type": "string"}, {"name": "CATEGORY", "type": "string"}, {"name": "FinanceAssetClass", "type": "string"} ] } } } ], "producer": "spark/3.5.0" }
-```
-## 4.3 `README.md`
+## Command Reference
 
-Include **only** the following sections:
+**IMPORTANT**: Before troubleshooting any issues or asking for help with commands, always check `command.md` first. This file contains all the PowerShell commands organized by phase with templates, prerequisites, and troubleshooting guidance. Use `command.md` as your primary reference for:
 
-### Overview
-Short technical description of what the job does
+- Phase 2: Lineage submission to Marquez
+- Phase 3: Snowflake table creation via Airflow
+- Phase 4: File staging with Snow CLI
+- Status checking and verification commands
+- Common troubleshooting solutions
 
-### Processing Flow
-Step-by-step logical flow
+Only escalate issues after consulting the command reference documentation.
 
-### Tables
-
-#### Input Tables
-- Table name
-- Role (fact / dimension / reference / staging)
-
-#### Output Tables
-For each table:
-- Table name
-- Classification: **Created** or **Modified**
-- Purpose
-
-### Notes
-- Assumptions
-- Any procedural logic handled outside SparkSQL
-
----
-
-## 5. Output Formatting Rules
-- Exactly **three labeled sections**:
-  - `converted_spark_code.py`
-  - `lineage.json`
-  - `README.md`
-- No explanations outside these sections
-- README uses Markdown
-- Everything else plain text or code
-
----
+## Success Criteria
+- Complete artifact generation with no truncated logic
+- Successful lineage submission to Marquez (201 response)
+- All input tables created in Snowflake
+- Spark files uploaded and verified in stage
+- Data flow visible in Marquez UI
+- Ready for Snowpark execution
